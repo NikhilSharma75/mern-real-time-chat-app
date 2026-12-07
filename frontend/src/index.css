@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: space-separated RGB so Tailwind opacity modifiers work. */
+:root {
+	color-scheme: light;
+	--canvas: 226 233 236;
+	--panel: 247 249 249;
+	--raised: 255 255 255;
+	--ink: 20 35 43;
+	--muted: 92 112 121;
+	--line: 213 223 227;
+	--brand: 14 116 128;
+	--on-brand: 255 255 255;
+	--brand-soft: 214 238 241;
+	--bubble-out: 14 116 128;
+	--on-bubble-out: 255 255 255;
+	--bubble-in: 255 255 255;
+	--signal: 214 69 46;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--canvas: 9 16 20;
+		--panel: 15 25 30;
+		--raised: 24 37 44;
+		--ink: 232 240 242;
+		--muted: 139 161 170;
+		--line: 36 52 60;
+		--brand: 52 183 197;
+		--on-brand: 6 24 28;
+		--brand-soft: 17 50 58;
+		--bubble-out: 15 106 119;
+		--on-bubble-out: 255 255 255;
+		--bubble-in: 24 37 44;
+		--signal: 240 108 84;
+	}
+}
+
+@layer base {
+	html,
+	body,
+	#root {
+		height: 100%;
+	}
+	body {
+		@apply bg-canvas font-sans text-ink antialiased;
+		margin: 0;
+		overscroll-behavior: none;
+	}
+	:focus-visible {
+		outline: 2px solid rgb(var(--brand));
+		outline-offset: 2px;
+	}
+	::selection {
+		background: rgb(var(--brand) / 0.28);
+	}
+}
+
+@layer components {
+	.field {
+		@apply w-full rounded-xl border border-line bg-raised px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
+	}
+	.field:hover {
+		border-color: rgb(var(--muted) / 0.6);
+	}
+	.btn-primary {
+		@apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-[15px] font-semibold text-on-brand transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60;
+	}
+	.btn-primary:hover:not(:disabled) {
+		filter: brightness(1.08);
+	}
+	.icon-btn {
+		@apply inline-grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/10 hover:text-ink;
+	}
+}
+
+/* thin, theme-aware scrollbars */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: rgb(var(--muted) / 0.35) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
